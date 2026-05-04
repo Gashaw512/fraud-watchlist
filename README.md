@@ -10,6 +10,8 @@ The system is working as an end-to-end MVP with:
 - Oracle-backed watchlist data (`FRAUD_WATCHLIST`)
 - In-memory audit activity feed (CREATE/UPDATE/SEARCH)
 - Dashboard metrics + activity feed
+- Decision-support dashboard layer (priority + recommendation)
+- Case-grouped dashboard sections (Case/Internal/External)
 - Add/Search/List/Update flows integrated
 
 ## What Is Already Working
@@ -22,6 +24,20 @@ The system is working as an end-to-end MVP with:
   - `PUT /watchlist/{id}` (admin)
 - Audit API:
   - `GET /audit-logs`
+
+Dashboard decision-support features:
+
+- Computed priority label: `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`
+- Action recommendation label: `Escalate`, `Investigate`, `Monitor`, `Clear`
+- Grouped entity views: `Case Investigation`, `Internal`, `External`
+- Click row drilldown panel with full details + risk reason + status context
+
+Add Entity enhancements:
+
+- Status field (`active`, `under_review`, `cleared`)
+- Optional `case_id` field (stored as reason context)
+- Source options aligned for fraud intake context
+- Validation and clear form feedback
 
 Response contract is consistent:
 
@@ -68,6 +84,7 @@ Ensure `FRAUD_WATCHLIST` has these columns:
 - `VALUE`
 - `RISK_LEVEL`
 - `STATUS`
+- `REASON`
 - `CREATED_AT`
 - `SOURCE` (recommended for latest frontend field)
 
@@ -130,6 +147,15 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 
 1. Open `http://localhost:3000/login`
 2. Login as `admin`
-3. Add a watchlist entity
+3. Add a watchlist entity with source + status + optional case ID
 4. Search the same value
-5. Verify dashboard metrics and activity feed update
+5. Verify dashboard metrics, grouped sections, priority/recommendation, activity feed, and row drilldown
+
+## What To Add Later
+
+1. Move audit logs from in-memory to Oracle table with retention policy.
+2. Replace `MAX(ID)+1` with Oracle sequence for safer concurrent inserts.
+3. Add optional status-history table for real drilldown history.
+4. Add pagination + filtering (source/risk/status) for large watchlists.
+5. Add export endpoint (CSV) for analyst reporting.
+6. Add structured `case_id` column (instead of reason embedding) when schema change is allowed.
