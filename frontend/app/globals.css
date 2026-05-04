@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --wb-astronaut-blue: #004360;
+  --wb-sea-buckthorn: #fa9b2f;
+  --wb-neon-carrot: #ff8e42;
+  --wb-bg: #ffffff;
+  --wb-text: #0f2430;
+  --wb-muted: #5e6e78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-raleway), "Raleway", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, #f6fafc 100%);
+  color: var(--wb-text);
+}
+
+.brand-panel {
+  border: 1px solid #d6e3eb;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.brand-cta {
+  background: var(--wb-sea-buckthorn);
+  color: var(--wb-astronaut-blue);
+  border: 1px solid var(--wb-sea-buckthorn);
+}
+
+.brand-cta:hover {
+  background: var(--wb-neon-carrot);
+  border-color: var(--wb-neon-carrot);
+}
