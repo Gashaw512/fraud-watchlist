@@ -1,0 +1,11 @@
+[project]
+name = "fraud-intelligence-backend"
+version = "1.0.0"
+description = "FastAPI backend for Fraud Intelligence & Watchlist Management System"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.128.1",
+    "pydantic>=2.0.0",
+    "oracledb>=2.2.0",
+    "python-jose>=3.3.0",
+]
