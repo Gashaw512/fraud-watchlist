@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { addWatchlistEntry, canEditWatchlist } from "@/lib/api"
 import type { EntityType, RiskLevel, Source, Status } from "@/lib/types"
 
@@ -18,10 +18,10 @@ export default function AddEntityPage() {
   const [canEdit, setCanEdit] = useState(false)
   const [roleReady, setRoleReady] = useState(false)
 
-  useState(() => {
+  useEffect(() => {
     setCanEdit(canEditWatchlist())
     setRoleReady(true)
-  })
+  }, [])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
